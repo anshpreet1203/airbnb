@@ -1,0 +1,30 @@
+import Heading from "../components/Heading";
+import ListingCard from "../components/listings/ListingCard";
+import { SafeListing, SafeUser } from "../types";
+
+interface FavoriteClientProps {
+  listings: SafeListing[];
+  currentUser: SafeUser | null;
+}
+
+const FavoriteClient: React.FC<FavoriteClientProps> = ({
+  listings,
+  currentUser,
+}) => {
+  return (
+    <div>
+      <Heading title="Favorites" subtitle="List of place syou have favorited" />
+      <div className="p-4 mt-10 gap-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+        {listings.map((listing) => (
+          <ListingCard
+            key={listing.id}
+            data={listing}
+            currentUser={currentUser}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default FavoriteClient;

@@ -1,0 +1,28 @@
+import { getCurrentUser } from "../actions/getCurrentUser";
+import getFavoriteListings from "../actions/getFavoriteListings";
+import EmptyState from "../components/EmptyState";
+import FavoriteClient from "./FavoriteClient";
+
+const ListingPage = async () => {
+  const currentUser = await getCurrentUser();
+  const listings = await getFavoriteListings();
+
+  if (listings.length === 0) {
+    return (
+      <div>
+        <EmptyState
+          title="No favorites found"
+          subtitle="Looks like you have no favorite listings"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <FavoriteClient listings={listings} currentUser={currentUser} />
+    </div>
+  );
+};
+
+export default ListingPage;
